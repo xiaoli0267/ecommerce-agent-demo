@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多Agent电商评论智能运营决策平台</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        tech: '#36CFC9',
+                        dark: '#0F172A',
+                        glass: 'rgba(255,255,255,0.08)'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *{scroll-behavior: smooth;}
+        body{background-color: #0B1120;background-image: radial-gradient(circle at 50% 0%, #102040 0%, #0B1120 70%);}
+        .glass-card{backdrop-filter: blur(12px);background: rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);}
+        .agent-flow{animation: flowLine 2s infinite linear;}
+        @keyframes flowLine{0%{background-position:0 0;}100%{background-position:200% 0;}}
+        .num-run{animation: countUp 1.5s ease-out;}
+        .breath{animation: breath 2s infinite ease-in-out;}
+        @keyframes breath{0%,100%{opacity:0.7;}50%{opacity:1;}}
+    </style>
+</head>
+<body class="text-gray-200 min-h-screen">
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full z-50 glass-card px-8 py-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa fa-robot text-tech text-2xl"></i>
+                <span class="text-xl font-bold text-white">智评Agent · 多协同运营平台</span>
+            </div>
+            <div class="hidden md:flex gap-8">
+                <a href="#home" class="hover:text-tech transition">首页</a>
+                <a href="#agent" class="hover:text-tech transition">Agent架构</a>
+                <a href="#screen" class="hover:text-tech transition">数据大屏</a>
+                <a href="#demo" class="hover:text-tech transition">在线演示</a>
+                <a href="#effect" class="hover:text-tech transition">落地成效</a>
+            </div>
+            <button class="bg-primary px-5 py-2 rounded-lg hover:bg-primary/80 transition text-white">
+                一键启动智能分析
+            </button>
+        </div>
+    </nav>
+
+    <!-- 首屏 -->
+    <section id="home" class="pt-32 pb-24 px-8">
+        <div class="container mx-auto flex flex-col items-center text-center">
+            <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-white leading-tight">
+                多Agent协同架构<br>电商用户评论情感分析与运营决策系统
+            </h1>
+            <p class="mt-6 text-lg text-gray-400 max-w-3xl">
+                依托多Agent协作+长链推理能力，全自动完成评论采集、情感研判、问题归类、智能运营方案输出，彻底替代人工海量复盘
+            </p>
+            <div class="mt-10 flex gap-5">
+                <button class="bg-tech text-dark font-semibold px-8 py-3 rounded-lg hover:shadow-lg hover:shadow-tech/30 transition">
+                    立即体验演示
+                </button>
+                <button class="border border-tech text-tech px-8 py-3 rounded-lg hover:bg-tech/10 transition">
+                    查看技术架构
+                </button>
+            </div>
+            <div class="mt-16 w-full glass-card rounded-2xl p-6">
+                <div class="grid grid-cols-4 gap-4 text-center">
+                    <div>
+                        <p class="text-3xl font-bold text-tech">10W+</p>
+                        <p class="text-gray-400 mt-2">日处理评论条数</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold text-tech">1h</p>
+                        <p class="text-gray-400 mt-2">问题识别响应时效</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold text-tech">60%</p>
+                        <p class="text-gray-400 mt-2">运营决策效率提升</p>
+                    </div>
+                    <div>
+                        <p class="text-3xl font-bold text-tech">45%</p>
+                        <p class="text-gray-400 mt-2">负面评论解决率提升</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agent架构流程 -->
+    <section id="agent" class="py-20 px-8 bg-dark/50">
+        <div class="container mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-white">四大智能Agent协同工作流</h2>
+                <p class="text-gray-400 mt-3">多Agent分工调度 + 长链推理完成全流程自动化</p>
+            </div>
+            <div class="grid md:grid-cols-4 gap-6 relative">
+                <!-- Agent1 -->
+                <div class="glass-card rounded-xl p-6 hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
+                        <i class="fa fa-database text-tech text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">数据采集Agent</h3>
+                    <p class="text-gray-400 mt-3 text-sm">自动拉取店铺评论、订单、竞品舆情数据，完成清洗与结构化存储</p>
+                    <span class="inline-block mt-4 text-xs bg-primary/20 text-tech px-2 py-1 rounded breath">运行中</span>
+                </div>
+                <!-- Agent2 -->
+                <div class="glass-card rounded-xl p-6 hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
+                        <i class="fa fa-heartbeat text-tech text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">情感分析Agent</h3>
+                    <p class="text-gray-400 mt-3 text-sm">长文本语义理解，区分正负中性情感，精准提取用户核心消费诉求</p>
+                    <span class="inline-block mt-4 text-xs bg-primary/20 text-tech px-2 py-1 rounded breath">推理中</span>
+                </div>
+                <!-- Agent3 -->
+                <div class="glass-card rounded-xl p-6 hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
+                        <i class="fa fa-tags text-tech text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">问题分类Agent</h3>
+                    <p class="text-gray-400 mt-3 text-sm">按产品、物流、服务分类归纳，统计高频差评，生成可视化统计报表</p>
+                    <span class="inline-block mt-4 text-xs bg-primary/20 text-tech px-2 py-1 rounded breath">统计中</span>
+                </div>
+                <!-- Agent4 -->
+                <div class="glass-card rounded-xl p-6 hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center mb-4">
+                        <i class="fa fa-lightbulb-o text-tech text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white">决策建议Agent</h3>
+                    <p class="text-gray-400 mt-3 text-sm">结合竞品数据长链推理，输出产品优化、客服话术、营销活动调整方案</p>
+                    <span class="inline-block mt-4 text-xs bg-primary/20 text-tech px-2 py-1 rounded breath">决策生成中</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 数据可视化大屏 -->
+    <section id="screen" class="py-20 px-8">
+        <div class="container mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white">AI舆情数据驾驶舱</h2>
+                <p class="text-gray-400 mt-2">实时情感分布 · 差评热点 · 舆情趋势全景监控</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-xl p-6 h-80">
+                    <h3 class="text-white font-semibold mb-4">评论情感占比分析</h3>
+                    <canvas id="emoChart"></canvas>
+                </div>
+                <div class="glass-card rounded-xl p-6 h-80">
+                    <h3 class="text-white font-semibold mb-4">用户差评问题分布</h3>
+                    <canvas id="problemChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 在线演示区域 -->
+    <section id="demo" class="py-20 px-8 bg-dark/50">
+        <div class="container mx-auto">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-white">在线实时功能演示</h2>
+                <p class="text-gray-400 mt-2">粘贴商品评论，一键调用多Agent完成全流程分析</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-xl p-6">
+                    <h3 class="text-white mb-4">输入用户评论内容</h3>
+                    <textarea id="commentText" class="w-full h-40 bg-black/30 border border-gray-700 rounded-lg p-3 text-gray-300 outline-none focus:border-tech resize-none" placeholder="粘贴买家评价：物流太慢了，衣服做工粗糙，尺码偏大，色差严重，不值这个价格..."></textarea>
+                    <button onclick="startAnalyse()" class="mt-4 w-full bg-primary py-3 rounded-lg text-white hover:bg-primary/80 transition">
+                        启动多Agent联合分析
+                    </button>
+                </div>
+                <div class="glass-card rounded-xl p-6">
+                    <h3 class="text-white mb-4">AI智能分析结果 & 运营建议</h3>
+                    <div id="resultBox" class="w-full h-40 bg-black/30 border border-gray-700 rounded-lg p-3 overflow-auto text-gray-300">
+                        <p class="text-gray-500">等待开始分析...</p>
+                    </div>
+                    <button class="mt-4 w-full border border-tech text-tech py-3 rounded-lg hover:bg-tech/10 transition">
+                        导出运营决策报告
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 落地成效 -->
+    <section id="effect" class="py-20 px-8">
+        <div class="container mx-auto text-center">
+            <h2 class="text-3xl font-bold text-white">项目落地应用成效</h2>
+            <p class="text-gray-400 mt-3 mb-10">已成功落地3家实体电商店铺投入实际运营使用</p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="glass-card p-8 rounded-xl">
+                    <i class="fa fa-clock-o text-tech text-4xl"></i>
+                    <h4 class="text-xl font-bold text-white mt-5">大幅缩减分析时长</h4>
+                    <p class="text-gray-400 mt-2">人工24小时工作量，AI仅需1小时完成</p>
+                </div>
+                <div class="glass-card p-8 rounded-xl">
+                    <i class="fa fa-line-chart text-tech text-4xl"></i>
+                    <h4 class="text-xl font-bold text-white mt-5">运营精准化升级</h4>
+                    <p class="text-gray-400 mt-2">数据驱动优化，告别盲目运营调整</p>
+                </div>
+                <div class="glass-card p-8 rounded-xl">
+                    <i class="fa fa-users text-tech text-4xl"></i>
+                    <h4 class="text-xl font-bold text-white mt-5">提升用户口碑</h4>
+                    <p class="text-gray-400 mt-2">快速处理负面舆情，有效提升店铺好评率</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="py-8 text-center text-gray-500 border-t border-gray-800">
+        <p>基于多Agent协作的电商用户评论情感分析与运营决策Agent 项目演示平台</p>
+    </footer>
+
+    <script>
+        // 情感占比图表
+        const emoCtx = document.getElementById('emoChart').getContext('2d');
+        new Chart(emoCtx, {
+            type:'doughnut',
+            data:{
+                labels:['正面评价','中性评价','负面评价'],
+                datasets:[{
+                    data:[55,25,20],
+                    backgroundColor:['#36CFC9','#FFAA33','#F53F3F']
+                }]
+            },
+            options:{
+                plugins:{legend:{labels:{color:'#ccc'}}}
+            }
+        });
+
+        // 问题分布图表
+        const proCtx = document.getElementById('problemChart').getContext('2d');
+        new Chart(proCtx, {
+            type:'bar',
+            data:{
+                labels:['物流问题','质量做工','尺码色差','服务态度','价格争议'],
+                datasets:[{
+                    label:'差评占比',
+                    data:[30,35,20,8,7],
+                    backgroundColor:'#165DFF80'
+                }]
+            },
+            options:{
+                plugins:{legend:{display:false}},
+                scales:{
+                    x:{ticks:{color:'#ccc'}},
+                    y:{ticks:{color:'#ccc'}}
+                }
+            }
+        });
+
+        // 模拟AI分析功能
+        function startAnalyse(){
+            let txt = document.getElementById('commentText').value;
+            let resBox = document.getElementById('resultBox');
+            if(!txt){
+                resBox.innerHTML = "<p class='text-red-400'>请先输入用户评论内容！</p>";
+                return;
+            }
+            resBox.innerHTML = "<p class='text-tech'>数据采集Agent采集完成→情感分析Agent语义解析中→问题分类Agent归类统计→决策Agent生成方案...</p>";
+            setTimeout(()=>{
+                resBox.innerHTML = `
+                <p class="text-green-400 font-semibold">✅ 多Agent协同分析完成</p>
+                <p class="mt-2">情感判定：<span class="text-red-400">负面评价</span></p>
+                <p class="mt-1">核心问题：物流时效慢、商品做工差、尺码与实物不符、存在视觉色差</p>
+                <p class="mt-3 text-tech font-semibold">智能运营决策建议：</p>
+                <p>1. 优化发货仓储，提升物流配送速度；</p>
+                <p>2. 严控产品品控，优化面料与做工细节；</p>
+                <p>3. 商品详情页标注精准尺码，实拍无修图展示实物颜色；</p>
+                <p>4. 客服提前做好尺码色差相关问题售前告知。
+                `;
+            },2000)
+        }
+    </script>
+</body>
+</html>
